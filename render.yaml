@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sprints-sync-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: WORKSPACE_INVITATION_EXPIRY_DAYS
+        value: "7"
